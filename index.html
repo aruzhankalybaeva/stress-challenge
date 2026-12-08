@@ -57,9 +57,6 @@ body {
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.08em;
@@ -127,9 +124,7 @@ body {
 }
 
 .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
@@ -198,16 +193,13 @@ body {
   overflow: hidden;
   margin-bottom: 22px;
   display: grid;
-  grid-template-columns: 210px 1fr;
+  grid-template-columns: 220px 1fr;
 }
 
 .case-photo-wrap {
   position: relative;
-  min-height: 165px;
+  min-height: 170px;
   background: linear-gradient(135deg, #e0e7ff, #f1f5f9);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
 
@@ -216,25 +208,6 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.case-emoji-badge {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-}
-
-.case-fallback-emoji {
-  font-size: 56px;
 }
 
 .case-info {
@@ -424,7 +397,6 @@ body {
   box-shadow: none;
 }
 
-/* Қорытынды экран */
 .result-card {
   text-align: center;
   padding: 24px 10px;
@@ -583,7 +555,7 @@ body {
     grid-template-columns: 1fr;
   }
   .case-photo-wrap {
-    height: 150px;
+    height: 155px;
   }
   .case-info {
     padding: 16px;
@@ -602,9 +574,7 @@ body {
 
 <div class="container">
   <div class="top-nav">
-    <div class="brand">
-      🧠 NUTRITION × NEUROSCIENCE
-    </div>
+    <div class="brand">NUTRITION × NEUROSCIENCE</div>
     <div class="stats-pills">
       <div class="badge score-pill" id="live-score">Ұпай: 0 / 9</div>
       <div class="badge">Интерактивті ойын</div>
@@ -615,16 +585,16 @@ body {
     <div class="hero-banner">
       <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80" alt="Healthy food" class="hero-bg-art" onerror="this.style.display='none'">
       <div class="hero-content">
-        <div class="kicker">⚡ BRAIN & NUTRITION GAME</div>
+        <div class="kicker">BRAIN & NUTRITION GAME</div>
         <h1>STRESS TEST: Миыңды іске қос!</h1>
-        <p>Әр жағдаятты мұқият оқып, дұрыс жауапты таңдаңыз. Әр сұрақтан кейін бірден ғылыми түсіндірме ашылады!</p>
+        <p>Әр жағдаятты мұқият оқып, дұрыс жауапты таңдаңыз. Әр сұрақтан кейін бірден ғылыми түсіндірме ашылады.</p>
       </div>
     </div>
 
     <div class="progress-section">
       <div class="progress-header">
         <span id="counter">1 / 9 сұрақ</span>
-        <span id="percent">0% аяқталды</span>
+        <span id="percent">0% орындалды</span>
       </div>
       <div class="progress-track">
         <div class="progress-bar" id="bar"></div>
@@ -642,7 +612,6 @@ body {
 <script>
 const questions = [
   {
-    emoji: "☕",
     tag: "1-сұрақ · Кофеин механизмі",
     img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
     q: "Емтиханға дайындалып жүрген студент күніне 4–5 кесе кофе ішеді. Кофеиннің негізгі әсер ету механизмі қандай?",
@@ -656,7 +625,6 @@ const questions = [
     why: "Кофеин құрылымы жағынан аденозинге ұқсас болғандықтан, мидағы аденозин рецепторларын бөгеп (антагонист ретінде), шаршау мен ұйқышылдық сигналын уақытша басады."
   },
   {
-    emoji: "🍔",
     tag: "2-сұрақ · Стресс гормондары",
     img: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=600&q=80",
     q: "Студент күндіз тамақ ішпей, түнде тәтті мен фастфудты көп жейді. Ұзаққа созылған стресс кезінде бұл әдетке қандай гормон ықпал етуі мүмкін?",
@@ -670,7 +638,6 @@ const questions = [
     why: "Созылмалы стресс кезінде бүйрекүсті безінен бөлінетін кортизол тәбетті арттырып, миды тез энергия беретін тәтті әрі майлы (жоғары калориялы) тағамдарға итермелейді."
   },
   {
-    emoji: "⚡",
     tag: "3-сұрақ · Жүйке жүйесі",
     img: "https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=600&q=80",
     q: "Студент таңғы ас ішпей энергетикалық сусын ішті. Біраздан соң қолы дірілдеп, жүрегі жиі соға бастады. Бұған ең ықтимал әсер қандай?",
@@ -684,7 +651,6 @@ const questions = [
     why: "Аш қарынға қабылданған жоғары дозадағы кофеин мен стимуляторлар симпатикалық жүйке жүйесін күрт қоздырып, адреналин бөлінуін арттырады (тахикардия және қол дірілі)."
   },
   {
-    emoji: "🧠",
     tag: "4-сұрақ · Ішек–ми осі",
     img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=600&q=80",
     q: "Студент емтихан алдында іші бүріп ауырып, дәретке жиі барады. Бұл құбылысты қандай механизм түсіндіреді?",
@@ -698,7 +664,6 @@ const questions = [
     why: "Кезбе жүйке (n. vagus) және стресс гормондары арқылы жүзеге асатын «ішек–ми осі» (gut–brain axis) психоэмоциялық күйзеліс кезінде ішек перистальтикасы мен сезімталдығын өзгертеді."
   },
   {
-    emoji: "🥚",
     tag: "5-сұрақ · Нейромедиаторлар",
     img: "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=600&q=80",
     q: "Тирозин аминқышқылы қандай нейромедиаторлар мен гормондардың түзілуіне бастапқы зат болады?",
@@ -712,7 +677,6 @@ const questions = [
     why: "Тирозин аминқышқылынан L-ДОФА арқылы катехоламиндер — дофамин, норадреналин және адреналин синтезделеді (ал серотонин триптофаннан түзіледі)."
   },
   {
-    emoji: "📈",
     tag: "6-сұрақ · Көмірсу алмасуы",
     img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80",
     q: "Созылмалы стресс кезінде кортизол қандағы глюкоза деңгейін қандай механизм арқылы жоғарылатады?",
@@ -726,7 +690,6 @@ const questions = [
     why: "Кортизол бауырда аминқышқылдар мен глицериннен жаңа глюкоза түзілуін (глюконеогенезді) ынталандырып, ағзаны стресске қарсы энергиямен қамтамасыз етеді."
   },
   {
-    emoji: "🥗",
     tag: "7-сұрақ · Дұрыс тамақтану",
     img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80",
     q: "Стресске бейім студентке ұзақ уақыт тоқтық сезімін сақтауға көмектесетін ас қайсы?",
@@ -740,7 +703,6 @@ const questions = [
     why: "Қарақұмық, көкөністер мен бұршақ тұқымдастар баяу қорытылатын күрделі көмірсуларға, жасұныққа (талшыққа) және өсімдік ақуызына бай, сондықтан глюкозаны бірқалыпты ұстайды."
   },
   {
-    emoji: "🌙",
     tag: "8-сұрақ · Ұйқы гигиенасы",
     img: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=600&q=80",
     q: "Студент ұйықтау үшін кешке алкоголь ішуді әдетке айналдырды. Неліктен бұл дұрыс шешім емес?",
@@ -754,7 +716,6 @@ const questions = [
     why: "Алкоголь ұйықтап кетуді тездеткендей көрінгенімен, түннің екінші жартысында REM-ұйқы (жылдам ұйқы) фазасын басып, жиі оянуға және ұйқы сапасының төмендеуіне әкеледі."
   },
   {
-    emoji: "🥜",
     tag: "9-сұрақ · Микроэлементтер",
     img: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=600&q=80",
     q: "Жаңғақ, асқабақ дәні және жасыл жапырақты көкөністер магний көзі болып саналады. Магнийдің негізгі қызметтерінің бірі қандай?",
@@ -815,7 +776,7 @@ function render() {
   const feedbackHTML = isChecked ? `
     <div class="feedback-box ${isRight ? 'correct-feedback' : 'wrong-feedback'} show">
       <div class="feedback-title">
-        ${isRight ? '✅ Жарайсың! Дұрыс жауап!' : '❌ Қате. Дұрыс жауап: ' + String.fromCharCode(65 + item.a)}
+        ${isRight ? 'Дұрыс жауап!' : 'Қате. Дұрыс жауап: ' + String.fromCharCode(65 + item.a)}
       </div>
       <div class="feedback-text">${item.why}</div>
     </div>
@@ -824,8 +785,7 @@ function render() {
   quiz.innerHTML = `
     <div class="case-visual-card">
       <div class="case-photo-wrap">
-        <img src="${item.img}" alt="Сұрақ суреті" class="case-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentElement.innerHTML='<div class=\\'case-fallback-emoji\\'>${item.emoji}</div>';">
-        <div class="case-emoji-badge">${item.emoji}</div>
+        <img src="${item.img}" alt="Сұрақ суреті" class="case-photo" onerror="this.style.display='none'">
       </div>
       <div class="case-info">
         <div class="case-tag">${item.tag}</div>
@@ -838,10 +798,10 @@ function render() {
 
     <div class="action-bar">
       <button class="btn btn-secondary" onclick="prev()" ${index === 0 ? 'disabled' : ''}>
-        ← Алдыңғы
+        Алдыңғы
       </button>
       <button class="btn btn-primary" onclick="${isChecked ? (index === questions.length - 1 ? 'finish()' : 'next()') : 'check()'}" ${selected === null ? 'disabled' : ''}>
-        ${isChecked ? (index === questions.length - 1 ? 'Нәтижені көру 🏆' : 'Келесі сұрақ →') : 'Жауапты тексеру'}
+        ${isChecked ? (index === questions.length - 1 ? 'Нәтижені көру' : 'Келесі сұрақ') : 'Жауапты тексеру'}
       </button>
     </div>
   `;
@@ -876,7 +836,7 @@ function prev() {
 function finish() {
   const score = getScore();
   updateHeader();
-  document.getElementById('counter').textContent = 'Ойын аяқталды!';
+  document.getElementById('counter').textContent = 'Ойын аяқталды';
   document.getElementById('percent').textContent = '100% аяқталды';
   document.getElementById('bar').style.width = '100%';
 
@@ -886,14 +846,14 @@ function finish() {
   let title = '';
   let desc = '';
   if (score >= 8) {
-    title = '🏆 Керемет! Миың 100% жұмыс істеп тұр!';
-    desc = 'Стресс биохимиясы, нейромедиаторлар мен дұрыс тамақтану бойынша білімің өте жоғары!';
+    title = 'Керемет нәтиже!';
+    desc = 'Стресс биохимиясы, нейромедиаторлар мен дұрыс тамақтану бойынша біліміңіз өте жоғары.';
   } else if (score >= 5) {
-    title = '👏 Жақсы нәтиже!';
-    desc = 'Негізгі механизмдерді жақсы білесің. Төмендегі түсіндірмелерді қарап, біліміңді одан әрі бекіт.';
+    title = 'Жақсы нәтиже!';
+    desc = 'Негізгі механизмдерді жақсы білесіз. Төмендегі түсіндірмелерді қарап, біліміңізді одан әрі бекітіңіз.';
   } else {
-    title = '💡 Жақсы бастама!';
-    desc = 'Қате жіберу — үйренудің ең жақсы жолы. Төмендегі талдауды оқып, ойынды қайта ойнап көр!';
+    title = 'Жақсы бастама!';
+    desc = 'Төмендегі талдауды оқып, ойынды қайта өтіп көріңіз.';
   }
 
   const reviewHTML = questions.map((item, i) => {
@@ -901,9 +861,9 @@ function finish() {
     return `
       <div class="review-item">
         <div class="review-item-header">
-          <span class="review-title">${i + 1}. ${item.emoji} ${item.q}</span>
+          <span class="review-title">${i + 1}. ${item.q}</span>
           <span class="review-status ${isCorrect ? 'status-correct' : 'status-wrong'}">
-            ${isCorrect ? '✓ Дұрыс (' + String.fromCharCode(65 + item.a) + ')' : '✗ Қате (Дұрысы: ' + String.fromCharCode(65 + item.a) + ')'}
+            ${isCorrect ? 'Дұрыс (' + String.fromCharCode(65 + item.a) + ')' : 'Қате (Дұрысы: ' + String.fromCharCode(65 + item.a) + ')'}
           </span>
         </div>
         <div class="review-why">${item.why}</div>
@@ -927,7 +887,7 @@ function finish() {
       <p class="result-desc">${desc}</p>
       <div class="review-list">${reviewHTML}</div>
       <button class="btn btn-primary" onclick="restart()" style="padding: 15px 34px; font-size: 15px;">
-        Ойынды қайта бастау ↻
+        Ойынды қайта бастау
       </button>
     </div>
   `;
