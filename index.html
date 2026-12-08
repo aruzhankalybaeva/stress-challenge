@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stress Challenge — Стресс кезіндегі тамақтану</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #4361ee;
+  --primary-light: #eef2ff;
+  --secondary: #3f37c9;
+  --accent: #ff7052;
+  --accent-bg: #fff1ee;
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --warning: #f59e0b;
+  --navy: #0f172a;
+  --slate: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #eff6ff 100%);
+  --card-shadow: 0 16px 40px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--navy);
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* Топ-бар */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.brand svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+}
+
+.badge {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slate);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+/* Негізгі карта */
+.card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Hero баннер */
+.hero-banner {
+  position: relative;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: white;
+  padding: 38px 34px;
+  overflow: hidden;
+}
+
+.hero-bg-art {
+  position: absolute;
+  right: -20px;
+  bottom: -30px;
+  width: 320px;
+  opacity: 0.22;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #a5b4fc;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(26px, 4.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  background: linear-gradient(to right, #ffffff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+/* Прогресс жолағы */
+.progress-section {
+  padding: 24px 34px 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary) 0%, #10b981 100%);
+  border-radius: 20px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Тест мазмұны */
+.content {
+  padding: 24px 34px 34px;
+}
+
+.case-card {
+  background: #f8fafc;
+  border-radius: 22px;
+  padding: 22px;
+  border: 1px solid #edf2f7;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.case-icon-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.case-info {
+  flex-grow: 1;
+}
+
+.case-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.case-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.case-scenario {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--slate);
+}
+
+.question-box {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.question-box svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Жауап нұсқалары */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--slate);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: #f8faff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.06);
+}
+
+.option-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: var(--slate);
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.option-text {
+  flex-grow: 1;
+  padding-top: 2px;
+  line-height: 1.45;
+}
+
+/* Статустар */
+.option-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.option-btn.selected .option-badge {
+  background: var(--primary);
+  color: white;
+}
+
+.option-btn.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: #065f46;
+}
+.option-btn.correct .option-badge {
+  background: var(--success);
+  color: white;
+}
+
+.option-btn.wrong {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: #991b1b;
+}
+.option-btn.wrong .option-badge {
+  background: var(--accent);
+  color: white;
+}
+
+/* Түсіндірме (Feedback) */
+.feedback-box {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+  animation: fadeIn 0.35s ease;
+}
+
+.feedback-box.show {
+  display: block;
+}
+
+.feedback-box.correct-feedback {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.feedback-box.wrong-feedback {
+  background: #fff1ee;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+}
+
+.feedback-text {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Батырмалар */
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--slate);
+  border: 1px solid #e2e8f0;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 14px rgba(67, 97, 238, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+  box-shadow: 0 6px 18px rgba(67, 97, 238, 0.35);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Қорытынды (Result) */
+.result-card {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.result-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.circle-progress {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 20px;
+}
+
+.circle-svg {
+  transform: rotate(-90deg);
+}
+
+.circle-bg {
+  fill: none;
+  stroke: #f1f5f9;
+  stroke-width: 10;
+}
+
+.circle-fill {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 10;
+  stroke-dasharray: 377;
+  stroke-dashoffset: 377;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+.circle-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.circle-total {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.result-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.result-desc {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto 28px;
+  line-height: 1.6;
+}
+
+.review-list {
+  text-align: left;
+  max-width: 680px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-item {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.review-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.review-title {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.review-status {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.status-correct {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-wrong {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.review-why {
+  color: var(--slate);
+  margin-top: 4px;
+}
+
+/* Төменгі сілтеме */
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Бейімделу (Responsive) */
+@media(max-width: 640px) {
+  .hero-banner {
+    padding: 24px 20px;
+  }
+  .hero-bg-art {
+    display: none;
+  }
+  .progress-section {
+    padding: 16px 20px 10px;
+  }
+  .content {
+    padding: 16px 20px 24px;
+  }
+  .case-card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  .case-icon-box {
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+    border-radius: 14px;
+  }
+  .case-title {
+    font-size: 17px;
+  }
+  .option-btn {
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Топ-бар -->
+  <div class="top-nav">
+    <div class="brand">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      NUTRITION × NEUROSCIENCE
+    </div>
+    <div class="badge">4-курс · Интерактивті тапсырма</div>
+  </div>
+
+  <!-- Негізгі карточка -->
+  <section class="card">
+    <div class="hero-banner">
+      <!-- Generated nutrition graphics integration -->
+      <img src="2831187044573039329.jpg" alt="Healthy foods" class="hero-bg-art">
+      <div class="hero-content">
+        <div class="kicker">
+          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>
+          STRESS CHALLENGE
+        </div>
+        <h1>Стресс кезіндегі тамақтану</h1>
+        <p>Клиникалық жағдаяттарды оқып, ең тиімді тамақтану шешімін таңдаңыз. Әр жауаптан кейін қысқаша ғылыми түсіндірме беріледі.</p>
+      </div>
+    </div>
+
+    <!-- Прогресс көрсеткіші -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <span id="counter">1 / 9 жағдаят</span>
+        <span id="percent">0% аяқталды</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="bar"></div>
+      </div>
+    </div>
+
+    <!-- Тест жүретін аймақ -->
+    <div class="content" id="app">
+      <div id="quiz"></div>
+    </div>
+  </section>
+
+  <p class="footer-note">Ескерту: тапсырма оқу мақсатына арналған. Стресс кезіндегі тамақтану жеке клиникалық жағдайға қарай бағаланады.</p>
+</div>
+
+<script>
+const cases = [
+  {
+    emoji: "🥣",
+    tag: "Емтихан алдындағы күн",
+    title: "Таңғы асты өткізіп жіберу",
+    scenario: "19 жастағы студент емтиханға дайындалып, таңғы ас ішпейді. Түске қарай әлсіздік, ашушаңдық және зейіннің төмендеуін сезінеді.",
+    q: "Қандай кеңес ең орынды?",
+    opts: [
+      "Таңғы асты өткізіп, кешке көп тамақ жеу",
+      "Күрделі көмірсу, ақуыз және көкөніс бар теңгерімді таңғы ас ішу",
+      "Кофені ғана ішіп, тәулік бойы тамақтанбау"
+    ],
+    a: 1,
+    why: "Тұрақты тамақтану қандағы глюкоза деңгейінің шамадан тыс ауытқуын азайтып, зейін мен энергияны қолдайды. Мысалы: сұлы ботқасы, жұмыртқа және жеміс."
+  },
+  {
+    emoji: "☕",
+    tag: "Ұйқының азаюы",
+    title: "Кофені шамадан тыс ішу",
+    scenario: "Студент бірнеше түн қатарынан аз ұйықтап, күніне 5–6 кесе қою кофе ішеді. Жүрек қағуы мен мазасыздық күшейген.",
+    q: "Қандай әрекет дұрыс?",
+    opts: [
+      "Кофе мөлшерін көбейту",
+      "Кофені энергетикалық сусынмен алмастыру",
+      "Кофеинді біртіндеп азайтып, су ішу мен ұйқы режимін реттеу"
+    ],
+    a: 2,
+    why: "Кофеиннің көп мөлшері жүрек қағуын, мазасыздықты және ұйқы бұзылысын күшейтуі мүмкін. Кофеинді әсіресе кешкі уақытта шектеген дұрыс."
+  },
+  {
+    emoji: "🍫",
+    tag: "Эмоциялық тамақтану",
+    title: "Күйзелісте тәттіге әуестену",
+    scenario: "Жас маман жұмыстағы қиын күннен кейін көңіл-күйін көтеру үшін күн сайын шоколад пен тәтті тоқашты көп мөлшерде жейді.",
+    q: "Қандай стратегия тиімдірек?",
+    opts: [
+      "Тәттіні толық тыйып, аш жүру",
+      "Алдымен эмоциялық аштықты тану, тұрақты ас ішу және пайдалы тіскебасар таңдау",
+      "Тәттіні негізгі тағамның орнына пайдалану"
+    ],
+    a: 1,
+    why: "Стресс кезінде жоғары энергиялы тағамға құмарлық артуы мүмкін. Аштық пен эмоциялық қажеттілікті ажырату, жаңғақ, жеміс, табиғи йогурт сияқты балама таңдау пайдалы."
+  },
+  {
+    emoji: "💧",
+    tag: "Сұйықтық теңгерімі",
+    title: "Суды ұмытып кету",
+    scenario: "Қарбалас жұмыс күні адам су ішуді ұмытады. Кешке басы ауырып, аузы құрғап, шаршағанын байқайды.",
+    q: "Қандай ұсыныс дұрыс?",
+    opts: [
+      "Суды тек шөлдегенде ғана ішуге тырысу",
+      "Күні бойы су ішуді еске салатын режим құру",
+      "Судың орнына тек тәтті газдалған сусын ішу"
+    ],
+    a: 1,
+    why: "Сұйықтықтың жеткіліксіздігі шаршау мен бас ауыруына ықпал етуі мүмкін. Су қолжетімді жерде тұрып, күні бойы жүйелі ішілгені дұрыс."
+  },
+  {
+    emoji: "🥗",
+    tag: "Теңгерімді рацион",
+    title: "Фастфудпен күн өткізу",
+    scenario: "Стресс пен уақыт тапшылығына байланысты қызметкер бірнеше күн қатарынан фастфуд, чипсы және тәтті сусындармен тамақтанады.",
+    q: "Рационды жақсартудың ең тиімді жолы?",
+    opts: [
+      "Көкөніс, жеміс, тұтас дән, бұршақ және ақуыз көздерін көбейту",
+      "Барлық майды рационнан алып тастау",
+      "Тек ақуызды тағамдармен шектелу"
+    ],
+    a: 0,
+    why: "Теңгерімді рацион талшық, дәрумендер, минералдар және ақуызбен қамтамасыз етеді. Қаныққан майы, тұзы және қосылған қанты көп өнімдерді шектеген жөн."
+  },
+  {
+    emoji: "🐟",
+    tag: "Май қышқылдары",
+    title: "Омега-3 көздері",
+    scenario: "Студент рационнан балықты сирек пайдаланады. Ол жүйке жүйесінің қалыпты қызметін қолдайтын тағамдарды көбейткісі келеді.",
+    q: "Қай тағам омега-3 май қышқылдарының жақсы көзі?",
+    opts: [
+      "Тәтті газдалған сусын",
+      "Майлы теңіз балығы, мысалы албырт немесе сардина",
+      "Ақ нан мен кәмпит"
+    ],
+    a: 1,
+    why: "Майлы балық EPA және DHA омега-3 май қышқылдарын береді. Зығыр, чиа және жаңғақта өсімдік текті ALA болады. Бұл жүйке жүйесіне пайдалы."
+  },
+  {
+    emoji: "🥑",
+    tag: "Түнгі тамақтану",
+    title: "Ұйықтар алдында ауыр ас",
+    scenario: "Кешке дейін тамақ ішпеген адам ұйықтар алдында көп мөлшерде майлы әрі ащы тағам жейді. Кейін асқазанда ауырлық сезінеді.",
+    q: "Қандай кеңес орынды?",
+    opts: [
+      "Кешкі асты мүлде ішпеу",
+      "Ұйқы алдында өте көп тамақ жеу",
+      "Күндізгі ас қабылдауды реттеп, кешке жеңіл әрі мөлшерлі ас ішу"
+    ],
+    a: 2,
+    why: "Ұзақ ашығудан кейін көп жеу асқазан-ішек жолына жайсыздық туғызуы мүмкін. Тамақты күн бойына біркелкі бөлу және ұйқыға жақын ауыр астан бас тарту көмектеседі."
+  },
+  {
+    emoji: "🧘",
+    tag: "Стресс менеджменті",
+    title: "Тамақтану ғана жеткілікті ме?",
+    scenario: "Емтихан кезінде студент тамақтануын жақсартты, бірақ ұйқысы аз, дене белсенділігі жоқ және демалуға уақыт бөлмейді.",
+    q: "Қай тәсіл кешенді әрі дұрыс?",
+    opts: [
+      "Тек дәрумен қоспаларын қабылдау",
+      "Теңгерімді тамақтануды ұйқы, қозғалыс және релаксациямен біріктіру",
+      "Тамақтануды шектеп, көбірек оқу"
+    ],
+    a: 1,
+    why: "Стрессті басқару кешенді болуы керек: тұрақты ұйқы, жүйелі дене белсенділігі, тыныс алу/релаксация және теңгерімді тамақтану бірін-бірі толықтырады."
+  },
+  {
+    emoji: "🥣",
+    tag: "Клиникалық ойлау",
+    title: "Стресс кезіндегі тәбет төмендеуі",
+    scenario: "Ұзақ психоэмоциялық жүктемеден кейін адамның тәбеті төмендеп, тамақты аз мөлшерде ғана жей алады. Салмағы азая бастаған.",
+    q: "Бастапқыда қандай тәсіл ұсынуға болады?",
+    opts: [
+      "Аз мөлшермен, жиірек және құнарлы тағам қабылдау; салмақ өзгерісін бақылау",
+      "Тәбет ашылғанша мүлде тамақ ішпеу",
+      "Тек шай мен шырын ішу"
+    ],
+    a: 0,
+    why: "Аз көлемді, бірақ ақуыз бен энергияға бай тағамдарды жиі қабылдау қоректік тапшылықтың алдын алуға көмектеседі. Салмақ жоғалту жалғасса, дәрігерлік бағалау қажет."
+  }
+];
+
+let index = 0;
+let selected = null;
+let checked = false;
+let answers = Array(cases.length).fill(null);
+
+const quiz = document.getElementById('quiz');
+
+function render() {
+  const c = cases[index];
+  selected = answers[index];
+  checked = selected !== null;
+
+  document.getElementById('counter').textContent = `${index + 1} / ${cases.length} жағдаят`;
+  document.getElementById('percent').textContent = `${Math.round((index / cases.length) * 100)}% аяқталды`;
+  document.getElementById('bar').style.width = `${(index / cases.length) * 100}%`;
+
+  const optionsHTML = c.opts.map((o, i) => {
+    let stateClass = '';
+    if (selected === i) stateClass = 'selected';
+    if (checked) {
+      if (i === c.a) stateClass = 'correct';
+      else if (selected === i && i !== c.a) stateClass = 'wrong';
+    }
+    const letter = String.fromCharCode(65 + i);
+    return `
+      <button class="option-btn ${stateClass}" ${checked ? 'disabled' : ''} onclick="choose(${i})">
+        <span class="option-badge">${letter}</span>
+        <span class="option-text">${o}</span>
+      </button>
+    `;
+  }).join('');
+
+  const feedbackHTML = checked ? `
+    <div class="feedback-box ${selected === c.a ? 'correct-feedback' : 'wrong-feedback'} show">
+      <div class="feedback-title">
+        ${selected === c.a ? `
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          Дұрыс жауап!
+        ` : `
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+          Дұрыс жауап: ${String.fromCharCode(65 + c.a)}
+        `}
+      </div>
+      <div class="feedback-text">${c.why}</div>
+    </div>
+  ` : '';
+
+  quiz.innerHTML = `
+    <div class="case-card">
+      <div class="case-icon-box">${c.emoji}</div>
+      <div class="case-info">
+        <div class="case-tag">${c.tag}</div>
+        <h2 class="case-title">${c.title}</h2>
+        <p class="case-scenario">${c.scenario}</p>
+      </div>
+    </div>
+
+    <div class="question-box">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+      ${c.q}
+    </div>
+
+    <div class="options-grid">${optionsHTML}</div>
+    ${feedbackHTML}
+
+    <div class="action-bar">
+      <button class="btn btn-secondary" onclick="prev()" ${index === 0 ? 'disabled' : ''}>
+        ← Артқа
+      </button>
+      <button class="btn btn-primary" onclick="${checked ? (index === cases.length - 1 ? 'finish()' : 'next()') : 'check()'}" ${selected === null ? 'disabled' : ''}>
+        ${checked ? (index === cases.length - 1 ? 'Нәтижені көру' : 'Келесі →') : 'Жауапты тексеру'}
+      </button>
+    </div>
+  `;
+}
+
+function choose(i) {
+  if (checked) return;
+  selected = i;
+  answers[index] = i;
+  render();
+}
+
+function check() {
+  if (selected === null) return;
+  answers[index] = selected;
+  checked = true;
+  render();
+}
+
+function next() {
+  if (index < cases.length - 1) {
+    index++;
+    render();
+  }
+}
+
+function prev() {
+  if (index > 0) {
+    index--;
+    render();
+  }
+}
+
+function finish() {
+  const score = answers.reduce((s, a, i) => s + (a === cases[i].a ? 1 : 0), 0);
+  document.getElementById('counter').textContent = 'Тест аяқталды';
+  document.getElementById('percent').textContent = '100% аяқталды';
+  document.getElementById('bar').style.width = '100%';
+
+  const percentage = Math.round((score / cases.length) * 100);
+  const strokeOffset = 377 - (377 * percentage) / 100;
+
+  const level = score >= 8 ? 'Өте жақсы! Үздік нәтиже!' : score >= 6 ? 'Жақсы нәтиже!' : 'Қайталап көріңіз!';
+  const desc = score >= 8 ? 'Стресс кезіндегі дұрыс тамақтану бойынша клиникалық біліміңіз өте жоғары!' : 'Тақырыпты жақсы түсіндіңіз, қате тұстарды қайталап өтуге болады.';
+
+  const reviewHTML = cases.map((c, i) => {
+    const isCorrect = answers[i] === c.a;
+    return `
+      <div class="review-item">
+        <div class="review-item-header">
+          <span class="review-title">${i + 1}. ${c.emoji} ${c.title}</span>
+          <span class="review-status ${isCorrect ? 'status-correct' : 'status-wrong'}">
+            ${isCorrect ? '✓ Дұрыс' : '✗ Қате (' + String.fromCharCode(65 + c.a) + ')'}
+          </span>
+        </div>
+        <div class="review-why">${c.why}</div>
+      </div>
+    `;
+  }).join('');
+
+  quiz.innerHTML = `
+    <div class="result-card">
+      <div class="result-badge">STRESS CHALLENGE · ҚОРЫТЫНДЫ</div>
+      
+      <div class="circle-progress">
+        <svg class="circle-svg" width="140" height="140" viewBox="0 0 140 140">
+          <circle class="circle-bg" cx="70" cy="70" r="60"></circle>
+          <circle class="circle-fill" cx="70" cy="70" r="60" style="stroke-dashoffset: ${strokeOffset}"></circle>
+        </svg>
+        <div class="circle-text">
+          ${score}<span class="circle-total">/${cases.length}</span>
+        </div>
+      </div>
+
+      <h2 class="result-title">${level}</h2>
+      <p class="result-desc">${desc}</p>
+
+      <div class="review-list">
+        ${reviewHTML}
+      </div>
+
+      <button class="btn btn-primary" onclick="restart()" style="padding: 14px 32px;">
+        Қайта бастау ↻
+      </button>
+    </div>
+  `;
+}
+
+function restart() {
+  index = 0;
+  selected = null;
+  checked = false;
+  answers = Array(cases.length).fill(null);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
